@@ -1,0 +1,45 @@
+﻿@model List<HandsOnLab.ASPCoreClient.Models.Car>
+@{
+    ViewData["Title"] = "Cars";
+}
+<h2>Cars</h2>
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="q" class="form-control" placeholder="Search model, color, year..." value="@(Context.Request.Query["q"])" />
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+    </div>
+</form>
+<a class="btn btn-success mb-3" href="@Url.Action("Create")">+ Add Car</a>
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Color</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var car in Model)
+        {
+            <tr>
+                <td>@car.CarId</td>
+                <td>@car.Model</td>
+                <td>@car.Year</td>
+                <td>@car.Color</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = car.CarId })">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = car.CarId })">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Tidak ada data mobil.</p>
+}

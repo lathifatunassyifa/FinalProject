@@ -1,0 +1,56 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@model HandsOnLab.ASPCoreClient.Models.TestDriveInsert
+@{
+    ViewData["Title"] = "Create TestDrive";
+    var dealers = (IEnumerable<SelectListItem>)ViewBag.Dealers;
+    var dealerCars = (IEnumerable<SelectListItem>)ViewBag.DealerCars;
+    var guests = (IEnumerable<SelectListItem>)ViewBag.Guests;
+}
+<h2>Create TestDrive</h2>
+<form asp-action="Create" method="post" class="mt-3">
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Dealer</label>
+            <select class="form-select" asp-items="dealers">
+                <option>— pilih dealer —</option>
+            </select>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">DealerCar</label>
+            <select asp-for="DealerCarId" class="form-select" asp-items="dealerCars">
+                <option value="">— pilih unit —</option>
+            </select>
+            <span asp-validation-for="DealerCarId" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Guest</label>
+            <select asp-for="GuestId" class="form-select" asp-items="guests">
+                <option value="">— pilih guest —</option>
+            </select>
+            <span asp-validation-for="GuestId" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Scheduled At</label>
+            <input asp-for="ScheduledAt" class="form-control" type="datetime-local" />
+            <span asp-validation-for="ScheduledAt" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Sales Person (optional)</label>
+            <input asp-for="SalesPersonId" class="form-control" type="number" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Feedback (optional)</label>
+        <textarea asp-for="Feedback" class="form-control" rows="2"></textarea>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" href="@Url.Action("Index")">Cancel</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

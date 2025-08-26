@@ -1,0 +1,21 @@
+﻿@model HandsOnLab.ASPCoreClient.Models.Car
+@{
+    ViewData["Title"] = "Delete Car";
+}
+<h2>Delete Car</h2>
+<div class="alert alert-warning">Are you sure?</div>
+<dl class="row">
+    <dt class="col-2">ID</dt>
+    <dd class="col-10">@Model.CarId</dd>
+    <dt class="col-2">Model</dt>
+    <dd class="col-10">@Model.Model</dd>
+    <dt class="col-2">Year</dt>
+    <dd class="col-10">@Model.Year</dd>
+    <dt class="col-2">Color</dt>
+    <dd class="col-10">@Model.Color</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="CarId" />
+    <button class="btn btn-danger" type="submit">Delete</button>
+    <a class="btn btn-secondary" href="@Url.Action("Index")">Cancel</a>
+</form>

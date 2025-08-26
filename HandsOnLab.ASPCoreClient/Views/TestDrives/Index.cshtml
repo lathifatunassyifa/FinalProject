@@ -1,0 +1,62 @@
+﻿@model List<HandsOnLab.ASPCoreClient.Models.TestDrive>
+@{
+    ViewData["Title"] = "Test Drives";
+    var query = Context.Request.Query["q"];
+    // Ambil data relasi untuk nama dealer dan guest
+    var dealerCars = ViewBag.DealerCars as List<HandsOnLab.ASPCoreClient.Models.DealerCar> ?? new();
+    var dealers = ViewBag.Dealers as List<HandsOnLab.ASPCoreClient.Models.Dealer> ?? new();
+    var guests = ViewBag.Guests as List<HandsOnLab.ASPCoreClient.Models.Guest> ?? new();
+    string GetDealerName(int dealerCarId) {
+        var dc = dealerCars.FirstOrDefault(x => x.DealerCarId == dealerCarId);
+        if (dc != null) {
+            var dealer = dealers.FirstOrDefault(d => d.DealerId == dc.DealerId);
+            return dealer?.DealerName ?? $"Dealer-{dc.DealerId}";
+        }
+        return "-";
+    }
+    string GetGuestName(int? guestId) {
+        var guest = guests.FirstOrDefault(g => g.GuestId == guestId);
+        return guest?.FullName ?? $"Guest-{guestId}";
+    }
+}
+<h2>Test Drives</h2>
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="q" class="form-control" placeholder="Search guest, car, date..." value="@query" />
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+    </div>
+</form>
+<a class="btn btn-success mb-3" href="@Url.Action("Create")">+ Add Test Drive</a>
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Dealer</th>
+                <th>Guest</th>
+                <th>ScheduledAt</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var td in Model)
+        {
+            <tr>
+                <td>@td.TestDriveId</td>
+                <td>@GetDealerName(td.DealerCarId)</td>
+                <td>@GetGuestName(td.GuestId)</td>
+                <td>@td.ScheduledAt</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = td.TestDriveId })">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = td.TestDriveId })">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Tidak ada data test drive.</p>
+}

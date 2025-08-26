@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<!-- Referensi ke BL (BL sudah refer ke DAL, jadi API tidak perlu refer langsung ke DAL) -->
+	<ItemGroup>
+		<ProjectReference Include="..\HandsOnLab.BL\HandsOnLab.BL.csproj" />
+	</ItemGroup>
+
+	<!-- Paket yang DIBUTUHKAN di API -->
+	<ItemGroup>
+		<!-- Swagger UI + generator -->
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+	</ItemGroup>
+
+</Project>

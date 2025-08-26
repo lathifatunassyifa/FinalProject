@@ -1,0 +1,23 @@
+﻿@model HandsOnLab.ASPCoreClient.Models.Guest
+@{
+    ViewData["Title"] = "Delete Guest";
+}
+<h2>Delete Guest</h2>
+<div class="alert alert-warning">Are you sure?</div>
+<dl class="row">
+    <dt class="col-2">ID</dt>
+    <dd class="col-10">@Model.GuestId</dd>
+    <dt class="col-2">Name</dt>
+    <dd class="col-10">@Model.FullName</dd>
+    <dt class="col-2">Email</dt>
+    <dd class="col-10">@Model.Email</dd>
+    <dt class="col-2">Phone</dt>
+    <dd class="col-10">@Model.Phone</dd>
+    <dt class="col-2">Notes</dt>
+    <dd class="col-10">@Model.Notes</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="GuestId" />
+    <button class="btn btn-danger" type="submit">Delete</button>
+    <a class="btn btn-secondary" href="@Url.Action("Index")">Cancel</a>
+</form>
